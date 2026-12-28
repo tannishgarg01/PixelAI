@@ -9,3 +9,6 @@ data/*.sqlite3
 !data/versions/.gitkeep
 .DS_Store
 .venv
+models/
+.env
+__pycache__/
