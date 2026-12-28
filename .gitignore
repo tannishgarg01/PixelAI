@@ -8,3 +8,4 @@ data/*.sqlite3
 !data/uploads/.gitkeep
 !data/versions/.gitkeep
 .DS_Store
+.venv

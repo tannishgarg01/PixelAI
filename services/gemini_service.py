@@ -1,19 +1,27 @@
 import os, base64
 from google import genai
 
-VISION_MODEL=os.getenv("GEMINI_VISION_MODEL","gemini-2.5-flash")
+# VISION_MODEL=os.getenv("GEMINI_VISION_MODEL","gemini-2.5-flash")
+VISION_MODEL=os.getenv("GEMINI_VISION_MODEL","gemini-3.5-flash-lite")
 IMAGE_MODEL=os.getenv("GEMINI_IMAGE_MODEL","gemini-3.1-flash-image")
 EMBEDDING_MODEL=os.getenv("GEMINI_EMBEDDING_MODEL","gemini-embedding-001")
 
+_client = None
+
 def client():
-    key=os.getenv("GEMINI_API_KEY")
-    if not key:
-        try:
-            import streamlit as st
-            key=st.secrets.get("GEMINI_API_KEY")
-        except Exception: pass
-    if not key: raise RuntimeError("GEMINI_API_KEY is missing. Add it to .env or Streamlit Secrets.")
-    return genai.Client(api_key=key)
+    global _client
+    if _client is None:
+        key = os.getenv("GEMINI_API_KEY")
+        if not key:
+            try:
+                import streamlit as st
+                key = st.secrets.get("GEMINI_API_KEY")
+            except Exception:
+                pass
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY is missing. Add it to .env or Streamlit Secrets.")
+        _client = genai.Client(api_key=key)   # created once, then reused
+    return _client
 
 def caption_image(image_bytes,mime_type):
     response=client().models.generate_content(

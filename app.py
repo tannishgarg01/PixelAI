@@ -6,6 +6,10 @@ from services.storage import save_upload, save_version
 from services.gemini_service import caption_image, edit_image, embed_text
 from services.vector_store import upsert_embedding, count_embeddings, get_embedding
 from services.search import search_images
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).parent / ".env", override=True)
 
 ROOT = Path(__file__).parent
 st.set_page_config(page_title="PixelAI — Creative Workspace", page_icon="✳️", layout="wide", initial_sidebar_state="collapsed")
